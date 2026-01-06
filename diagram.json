@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Flownix",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 67.2, "left": 350.4, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -153.3,
+      "left": 378.6,
+      "attrs": { "temperature": "24.6", "humidity": "50" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "orange", [ "h-38.21", "v-48", "h76.8" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v67.2", "h-134.4", "v192" ] ],
+    [ "dht1:SDA", "esp:15", "purple", [ "v38.4", "h96.1", "v240" ] ]
+  ],
+  "dependencies": {}
+}
